@@ -1,0 +1,780 @@
+/*
+ * Build Engine — Styles (Steps 1–6 / MVP)
+ * Polished for native ChatGPT dark theme integration.
+ */
+
+/* ── Step 1 — Detection highlight ───────────────────────────── */
+/* Subtle charcoal treatment — no blue, blends with ChatGPT dark UI */
+
+.build-engine-highlight {
+  outline: 1px solid rgba(255, 255, 255, 0.08) !important;
+  outline-offset: 1px;
+  border-radius: 10px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 0 8px rgba(255, 255, 255, 0.03),
+    0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: outline-color 0.4s ease, box-shadow 0.4s ease, border-radius 0.3s ease;
+}
+
+/* ── Suggestion button bar ──────────────────────────────────── */
+
+.be-suggestion-wrapper {
+  position: absolute;
+  top: -40px;
+  right: 8px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  animation: be-fade-in 0.25s ease forwards;
+}
+
+.be-suggestion-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.75);
+  font-family: "Söhne", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.be-suggestion-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(139, 92, 246, 0.4);
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.15);
+  color: #fff;
+}
+
+.be-suggestion-btn:active {
+  transform: scale(0.97);
+}
+
+.be-suggestion-btn-loading {
+  opacity: 0.6;
+  cursor: wait;
+  pointer-events: none;
+}
+
+.be-spinner {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  border-top-color: rgba(139, 92, 246, 0.8);
+  border-radius: 50%;
+  animation: be-spin 0.6s linear infinite;
+}
+
+.be-sparkle {
+  font-size: 12px;
+  line-height: 1;
+}
+
+/* Small icon buttons (gear, dismiss) */
+.be-gear-btn,
+.be-dismiss-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.25);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.be-gear-btn:hover,
+.be-dismiss-btn:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ── Step 3 — Preview panel ─────────────────────────────────── */
+
+.be-preview-panel {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: 0;
+  width: min(520px, calc(100% - 16px));
+  z-index: 10000;
+  background: #1e1f22;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.03);
+  font-family: "Söhne", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  animation: be-panel-in 0.2s ease forwards;
+  overflow: hidden;
+}
+
+.be-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.be-preview-header-error {
+  border-bottom-color: rgba(248, 113, 113, 0.1);
+}
+
+.be-preview-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.005em;
+}
+
+.be-preview-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.be-preview-close:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.be-preview-section {
+  padding: 8px 14px;
+}
+
+.be-preview-section + .be-preview-section {
+  padding-top: 4px;
+}
+
+.be-preview-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.35);
+  margin-bottom: 5px;
+}
+
+.be-preview-label-improved {
+  color: rgba(139, 92, 246, 0.65);
+}
+
+.be-preview-text {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.7);
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  max-height: 110px;
+  overflow-y: auto;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+/* Custom scrollbar for preview text */
+.be-preview-text::-webkit-scrollbar {
+  width: 4px;
+}
+
+.be-preview-text::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.be-preview-text::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.be-preview-original {
+  color: rgba(255, 255, 255, 0.45);
+  max-height: 64px;
+}
+
+.be-preview-improved {
+  color: rgba(255, 255, 255, 0.85);
+  border-color: rgba(139, 92, 246, 0.12);
+  background: rgba(139, 92, 246, 0.03);
+  max-height: 160px;
+}
+
+/* ── Action buttons ─────────────────────────────────────────── */
+
+.be-preview-actions {
+  display: flex;
+  gap: 6px;
+  padding: 8px 14px 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.be-preview-actions-secondary {
+  border-top: none;
+  padding-top: 0;
+  padding-bottom: 12px;
+}
+
+.be-preview-btn {
+  flex: 1;
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-family: "Söhne", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  line-height: 1;
+  border: none;
+}
+
+.be-preview-btn:active {
+  transform: scale(0.97);
+}
+
+/* Primary — Insert / Use */
+.be-preview-insert {
+  background: rgba(139, 92, 246, 0.85);
+  color: #fff;
+}
+
+.be-preview-insert:hover {
+  background: rgba(139, 92, 246, 1);
+  box-shadow: 0 0 14px rgba(139, 92, 246, 0.25);
+}
+
+/* Cancel */
+.be-preview-cancel {
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.be-preview-cancel:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Improve Again / Regenerate */
+.be-preview-again {
+  background: rgba(59, 130, 246, 0.12);
+  color: rgba(147, 197, 253, 0.85);
+  border: 1px solid rgba(59, 130, 246, 0.1);
+}
+
+.be-preview-again:hover {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+}
+
+/* Restore Original */
+.be-preview-restore {
+  background: rgba(245, 158, 11, 0.08);
+  color: rgba(252, 211, 77, 0.7);
+  border: 1px solid rgba(245, 158, 11, 0.08);
+}
+
+.be-preview-restore:hover {
+  background: rgba(245, 158, 11, 0.14);
+  color: #fcd34d;
+}
+
+/* Retry */
+.be-preview-retry {
+  background: rgba(59, 130, 246, 0.15);
+  color: rgba(147, 197, 253, 0.85);
+  border: 1px solid rgba(59, 130, 246, 0.12);
+}
+
+.be-preview-retry:hover {
+  background: rgba(59, 130, 246, 0.25);
+  color: #93c5fd;
+}
+
+/* ── Loading state ──────────────────────────────────────────── */
+
+.be-loading-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 14px;
+}
+
+.be-loading-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid rgba(255, 255, 255, 0.06);
+  border-top-color: rgba(139, 92, 246, 0.65);
+  border-radius: 50%;
+  animation: be-spin 0.7s linear infinite;
+}
+
+.be-loading-text {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* ── Error state ────────────────────────────────────────────── */
+
+.be-error-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 14px;
+  text-align: center;
+}
+
+.be-error-icon {
+  font-size: 20px;
+  opacity: 0.7;
+}
+
+.be-error-message {
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(248, 113, 113, 0.8);
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: rgba(248, 113, 113, 0.05);
+  border: 1px solid rgba(248, 113, 113, 0.08);
+  width: 100%;
+}
+
+.be-error-hint {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* ── Fallback badge ─────────────────────────────────────────── */
+
+.be-fallback-badge {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(252, 211, 77, 0.65);
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.1);
+  border-radius: 4px;
+  padding: 1px 5px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+/* ── Settings menu ──────────────────────────────────────────── */
+
+.be-settings-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 260px;
+  max-height: 420px;
+  overflow-y: auto;
+  background: #1e1f22;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  font-family: "Söhne", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  animation: be-fade-in 0.15s ease forwards;
+  z-index: 10001;
+}
+
+/* Settings scrollbar */
+.be-settings-menu::-webkit-scrollbar { width: 3px; }
+.be-settings-menu::-webkit-scrollbar-track { background: transparent; }
+.be-settings-menu::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 3px; }
+
+.be-settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  position: sticky;
+  top: 0;
+  background: #1e1f22;
+  z-index: 1;
+}
+
+.be-settings-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.be-settings-version {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.2);
+  font-weight: 500;
+}
+
+/* Setting groups */
+.be-settings-group {
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.be-settings-group:last-child {
+  border-bottom: none;
+  padding-bottom: 6px;
+}
+
+.be-settings-group-label {
+  font-size: 9.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.25);
+  padding: 8px 12px 4px;
+}
+
+/* Toggle rows */
+.be-settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 12px;
+  cursor: pointer;
+  transition: background 0.1s ease;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.be-settings-row:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+/* Radio rows */
+.be-settings-radio-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background 0.1s ease;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.be-settings-radio-row:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+/* Toggle switch */
+.be-toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 32px;
+  height: 17px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 9px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+  border: none;
+  outline: none;
+}
+
+.be-toggle::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 13px;
+  height: 13px;
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.be-toggle:checked {
+  background: rgba(139, 92, 246, 0.65);
+}
+
+.be-toggle:checked::after {
+  left: 17px;
+  background: #fff;
+}
+
+/* Radio button */
+.be-radio {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+  background: transparent;
+  outline: none;
+}
+
+.be-radio::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: transparent;
+  transition: background 0.15s ease;
+}
+
+.be-radio:checked {
+  border-color: rgba(139, 92, 246, 0.6);
+}
+
+.be-radio:checked::after {
+  background: rgba(139, 92, 246, 0.85);
+}
+
+/* Select dropdown */
+.be-select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  padding: 6px 28px 6px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.15s ease;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='rgba(255,255,255,0.3)' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+}
+
+.be-select:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.be-select:focus {
+  border-color: rgba(139, 92, 246, 0.35);
+}
+
+.be-select option {
+  background: #2a2b2e;
+  color: rgba(255, 255, 255, 0.8);
+  padding: 4px;
+}
+
+/* ── Prompt type selector ───────────────────────────────────── */
+
+.be-type-selector {
+  position: relative;
+}
+
+.be-type-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.55);
+  font-family: "Söhne", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  line-height: 1;
+}
+
+.be-type-btn:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.be-type-dropdown {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 0;
+  min-width: 150px;
+  background: #1e1f22;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  z-index: 10002;
+  animation: be-fade-in 0.12s ease forwards;
+}
+
+.be-type-open .be-type-dropdown {
+  display: block;
+}
+
+.be-type-option {
+  display: block;
+  width: 100%;
+  padding: 7px 12px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: inherit;
+  font-size: 11.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+
+.be-type-option:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.be-type-active {
+  color: rgba(139, 92, 246, 0.85);
+  background: rgba(139, 92, 246, 0.06);
+}
+
+.be-type-active:hover {
+  background: rgba(139, 92, 246, 0.1);
+}
+
+/* ── Prompt score ───────────────────────────────────────────── */
+
+.be-score-section {
+  padding: 8px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.be-score-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.be-score-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.be-score-value {
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.be-score-low  { color: rgba(248, 113, 113, 0.8); }
+.be-score-mid  { color: rgba(251, 191, 36, 0.8); }
+.be-score-high { color: rgba(52, 211, 153, 0.8); }
+
+.be-score-bar {
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.be-score-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+.be-score-fill.be-score-low  { background: rgba(248, 113, 113, 0.6); }
+.be-score-fill.be-score-mid  { background: rgba(251, 191, 36, 0.6); }
+.be-score-fill.be-score-high { background: rgba(52, 211, 153, 0.6); }
+
+.be-score-missing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.be-score-missing-label {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.25);
+  margin-right: 2px;
+}
+
+.be-score-tag {
+  font-size: 9.5px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* ── Keyboard shortcut badge ────────────────────────────────── */
+
+.be-kbd {
+  display: inline-block;
+  padding: 2px 6px;
+  font-family: "SF Mono", "Fira Code", monospace;
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  letter-spacing: 0.02em;
+}
+
+/* ── Animations ─────────────────────────────────────────────── */
+
+@keyframes be-fade-in {
+  from { opacity: 0; transform: translateY(3px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes be-panel-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes be-spin {
+  to { transform: rotate(360deg); }
+}

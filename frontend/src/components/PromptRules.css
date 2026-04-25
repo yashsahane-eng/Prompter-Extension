@@ -1,0 +1,128 @@
+.prompt-rules {
+  position: relative;
+  z-index: 1;
+}
+
+.pr-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.pr-header .section-subtitle {
+  margin: 0 auto;
+}
+
+/* ── Grid ──────────────────────────────────────────────────── */
+
+.pr-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* Center last 2 cards */
+.pr-grid .pr-card:nth-child(4) {
+  grid-column: 1 / 2;
+}
+.pr-grid .pr-card:nth-child(5) {
+  grid-column: 2 / 3;
+}
+
+.pr-card {
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.pr-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.pr-card-icon {
+  font-size: 18px;
+}
+
+.pr-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.pr-card-desc {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+/* ── Do / Don't examples ───────────────────────────────────── */
+
+.pr-example {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pr-example-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.pr-example-row code {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.pr-example-bad {
+  background: rgba(248, 113, 113, 0.04);
+  border: 1px solid rgba(248, 113, 113, 0.06);
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.pr-example-bad .pr-example-label {
+  color: rgba(248, 113, 113, 0.6);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.pr-example-good {
+  background: rgba(52, 211, 153, 0.04);
+  border: 1px solid rgba(52, 211, 153, 0.08);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.pr-example-good .pr-example-label {
+  color: rgba(52, 211, 153, 0.7);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+
+@media (max-width: 968px) {
+  .pr-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pr-grid .pr-card:nth-child(4),
+  .pr-grid .pr-card:nth-child(5) {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .pr-grid {
+    grid-template-columns: 1fr;
+  }
+}

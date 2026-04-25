@@ -1,0 +1,192 @@
+.architecture {
+  position: relative;
+  z-index: 1;
+}
+
+.arch-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.arch-header .section-subtitle {
+  margin: 0 auto;
+}
+
+/* ── Flow diagram ──────────────────────────────────────────── */
+
+.arch-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 80px;
+  position: relative;
+}
+
+.arch-flow::before {
+  content: '';
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(139, 92, 246, 0.15), rgba(16, 185, 129, 0.15));
+  transform: translateX(-50%);
+  z-index: 0;
+}
+
+.arch-flow-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.arch-flow-node {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--node-color) 15%, transparent);
+  transition: all 0.3s ease;
+}
+
+.arch-flow-node:hover {
+  border-color: color-mix(in srgb, var(--node-color) 30%, transparent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--node-color) 25%, transparent);
+  transform: scale(1.08);
+}
+
+.arch-flow-icon {
+  font-size: 18px;
+}
+
+.arch-flow-label {
+  margin-top: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+  max-width: 200px;
+}
+
+.arch-flow-arrow {
+  margin: 6px 0;
+  opacity: 0.6;
+}
+
+/* ── Architecture cards ────────────────────────────────────── */
+
+.arch-cards-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.arch-cards-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.arch-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.arch-card {
+  padding: 24px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.arch-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--card-accent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.arch-card:hover::after {
+  opacity: 0.4;
+}
+
+.arch-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.arch-card-num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--card-accent);
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+}
+
+.arch-card-icon {
+  font-size: 18px;
+  filter: drop-shadow(0 0 6px var(--card-accent));
+}
+
+.arch-card-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+
+.arch-card-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.arch-card-list li {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  padding-left: 14px;
+  position: relative;
+  margin-bottom: 6px;
+}
+
+.arch-card-list li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: var(--card-accent);
+  font-weight: 700;
+  opacity: 0.6;
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+
+@media (max-width: 968px) {
+  .arch-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .arch-cards {
+    grid-template-columns: 1fr;
+  }
+  .arch-flow-label {
+    font-size: 11.5px;
+  }
+}

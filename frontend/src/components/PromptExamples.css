@@ -1,0 +1,220 @@
+.prompt-examples {
+  position: relative;
+  z-index: 1;
+}
+
+.pe-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.pe-header .section-subtitle {
+  margin: 0 auto;
+}
+
+/* ── Example list ──────────────────────────────────────────── */
+
+.pe-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.pe-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+/* ── Comparison row ────────────────────────────────────────── */
+
+.pe-comparison {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0;
+  align-items: stretch;
+}
+
+.pe-side {
+  padding: 24px;
+}
+
+.pe-weak {
+  background: rgba(248, 113, 113, 0.015);
+}
+
+.pe-improved {
+  background: rgba(139, 92, 246, 0.02);
+}
+
+.pe-side-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.pe-side-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.pe-label-weak {
+  color: rgba(248, 113, 113, 0.7);
+}
+
+.pe-label-improved {
+  color: rgba(139, 92, 246, 0.8);
+}
+
+/* ── Score badges ──────────────────────────────────────────── */
+
+.pe-score {
+  font-size: 11px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  padding: 2px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.02em;
+}
+
+.pe-score-low {
+  color: rgba(248, 113, 113, 0.85);
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.12);
+}
+
+.pe-score-mid {
+  color: rgba(251, 191, 36, 0.85);
+  background: rgba(251, 191, 36, 0.08);
+  border: 1px solid rgba(251, 191, 36, 0.12);
+}
+
+.pe-score-high {
+  color: rgba(52, 211, 153, 0.85);
+  background: rgba(52, 211, 153, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.12);
+}
+
+/* ── Prompt text boxes ─────────────────────────────────────── */
+
+.pe-prompt-box {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.pe-prompt-box code {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+.pe-prompt-weak {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(248, 113, 113, 0.08);
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.pe-prompt-improved {
+  background: rgba(139, 92, 246, 0.03);
+  border: 1px solid rgba(139, 92, 246, 0.1);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ── Arrow divider ─────────────────────────────────────────── */
+
+.pe-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.01);
+}
+
+/* ── What improved ─────────────────────────────────────────── */
+
+.pe-improvements {
+  padding: 14px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pe-improvements-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  padding-top: 4px;
+  flex-shrink: 0;
+}
+
+.pe-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pe-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  transition: all 0.2s ease;
+}
+
+.pe-tag:hover {
+  border-color: var(--border-hover);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.pe-tag-name {
+  font-weight: 700;
+  color: rgba(139, 92, 246, 0.75);
+}
+
+.pe-tag-detail {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .pe-comparison {
+    grid-template-columns: 1fr;
+  }
+
+  .pe-arrow {
+    border-left: none;
+    border-right: none;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 0;
+    transform: rotate(90deg);
+  }
+
+  .pe-side {
+    padding: 20px;
+  }
+
+  .pe-improvements {
+    flex-direction: column;
+    padding: 16px 20px;
+  }
+}

@@ -1,0 +1,317 @@
+/* ═══════════════════════════════════════════════════════════════
+   Installation Page
+   ═══════════════════════════════════════════════════════════════ */
+
+.install-page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+/* ── Hero ──────────────────────────────────────────────────── */
+
+.install-hero {
+  padding: 140px 0 60px;
+}
+
+.install-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+  transition: color 0.2s ease;
+}
+
+.install-back:hover {
+  color: var(--text-secondary);
+}
+
+.install-hero-content {
+  max-width: 600px;
+}
+
+.install-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px 5px 10px;
+  border-radius: 20px;
+  background: rgba(251, 191, 36, 0.06);
+  border: 1px solid rgba(251, 191, 36, 0.12);
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(251, 191, 36, 0.85);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 20px;
+}
+
+.install-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(251, 191, 36, 0.7);
+  animation: pulse-badge 2s ease infinite;
+}
+
+.install-title {
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.install-subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 520px;
+}
+
+/* ── Sections ──────────────────────────────────────────────── */
+
+.install-section {
+  padding: 60px 0;
+}
+
+.install-section-title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 32px;
+}
+
+/* ── Browser cards ─────────────────────────────────────────── */
+
+.install-browsers {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.install-browser-card {
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.install-browser-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--browser-color);
+  opacity: 0.4;
+}
+
+.install-browser-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.install-browser-icon {
+  font-size: 28px;
+}
+
+.install-browser-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.install-browser-version {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.install-browser-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.install-browser-features li {
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 4px 0 4px 16px;
+  position: relative;
+}
+
+.install-browser-features li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--accent-green);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ── Steps timeline ────────────────────────────────────────── */
+
+.install-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 700px;
+}
+
+.install-step {
+  display: flex;
+  gap: 20px;
+}
+
+.install-step-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 36px;
+}
+
+.install-step-num {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--accent-subtle);
+  border: 1px solid rgba(139, 92, 246, 0.15);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.install-step-line {
+  width: 1px;
+  flex: 1;
+  background: rgba(139, 92, 246, 0.1);
+  min-height: 16px;
+}
+
+.install-step-content {
+  padding: 18px 22px;
+  flex: 1;
+  margin-bottom: 12px;
+  border-radius: var(--radius-md);
+}
+
+.install-step-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+
+.install-step-desc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.install-step-code {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: rgba(139, 92, 246, 0.06);
+  border: 1px solid rgba(139, 92, 246, 0.1);
+  margin-bottom: 10px;
+}
+
+.install-step-code code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(139, 92, 246, 0.85);
+}
+
+.install-step-note {
+  display: block;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ── FAQ ───────────────────────────────────────────────────── */
+
+.install-faq {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 700px;
+}
+
+.install-faq-item {
+  padding: 20px 24px;
+  border-radius: var(--radius-md);
+}
+
+.install-faq-q {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.install-faq-a {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.install-faq-a code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+/* ── CTA ───────────────────────────────────────────────────── */
+
+.install-section-cta {
+  padding-bottom: 80px;
+}
+
+/* ── Animations ────────────────────────────────────────────── */
+
+@keyframes pulse-badge {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.4); }
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .install-hero {
+    padding-top: 110px;
+  }
+
+  .install-browsers {
+    grid-template-columns: 1fr;
+  }
+
+  .install-step-rail {
+    width: 28px;
+  }
+
+  .install-step-num {
+    width: 28px;
+    height: 28px;
+    font-size: 10px;
+  }
+}

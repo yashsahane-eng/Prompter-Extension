@@ -1,0 +1,79 @@
+.how-it-works {
+  position: relative;
+  z-index: 1;
+}
+
+.how-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.how-header .section-subtitle {
+  margin: 0 auto;
+}
+
+.how-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  position: relative;
+}
+
+.how-card {
+  padding: 36px 28px;
+  text-align: center;
+  position: relative;
+}
+
+.how-card-num {
+  font-size: 11px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--accent);
+  margin-bottom: 20px;
+  letter-spacing: 0.08em;
+}
+
+.how-card-icon {
+  font-size: 32px;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 0 12px rgba(139, 92, 246, 0.3));
+}
+
+.how-card-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+
+.how-card-desc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.how-connector {
+  display: none;
+}
+
+@media (min-width: 769px) {
+  .how-connector {
+    display: block;
+    position: absolute;
+    top: 50%;
+    right: -13px;
+    width: 24px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent) 0%, transparent 100%);
+    opacity: 0.3;
+  }
+}
+
+@media (max-width: 768px) {
+  .how-steps {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}

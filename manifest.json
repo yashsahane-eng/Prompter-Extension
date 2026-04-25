@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Build Engine",
+  "version": "0.4.0",
+  "description": "AI-powered prompt improvement for ChatGPT.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "http://localhost:3111/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": ["helpers.js", "rewrite.js", "api.js", "ui.js", "content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {}
+}
