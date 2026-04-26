@@ -12,7 +12,7 @@
   margin: 0 auto;
 }
 
-/* ── Flow diagram ──────────────────────────────────────────── */
+/* flow */
 
 .arch-flow {
   display: flex;
@@ -80,7 +80,7 @@
   opacity: 0.6;
 }
 
-/* ── Architecture cards ────────────────────────────────────── */
+/* cards */
 
 .arch-cards-header {
   text-align: center;
@@ -174,7 +174,7 @@
   opacity: 0.6;
 }
 
-/* ── Responsive ────────────────────────────────────────────── */
+/* responsive */
 
 @media (max-width: 968px) {
   .arch-cards {

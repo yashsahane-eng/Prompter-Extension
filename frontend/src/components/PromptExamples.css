@@ -12,7 +12,7 @@
   margin: 0 auto;
 }
 
-/* ── Example list ──────────────────────────────────────────── */
+/* list */
 
 .pe-list {
   display: flex;
@@ -27,7 +27,7 @@
   overflow: hidden;
 }
 
-/* ── Comparison row ────────────────────────────────────────── */
+/* comparison */
 
 .pe-comparison {
   display: grid;
@@ -70,7 +70,7 @@
   color: rgba(139, 92, 246, 0.8);
 }
 
-/* ── Score badges ──────────────────────────────────────────── */
+/* scores */
 
 .pe-score {
   font-size: 11px;
@@ -99,7 +99,7 @@
   border: 1px solid rgba(52, 211, 153, 0.12);
 }
 
-/* ── Prompt text boxes ─────────────────────────────────────── */
+/* prompt boxes */
 
 .pe-prompt-box {
   padding: 14px 16px;
@@ -127,7 +127,7 @@
   color: rgba(255, 255, 255, 0.8);
 }
 
-/* ── Arrow divider ─────────────────────────────────────────── */
+/* arrow */
 
 .pe-arrow {
   display: flex;
@@ -139,7 +139,7 @@
   background: rgba(255, 255, 255, 0.01);
 }
 
-/* ── What improved ─────────────────────────────────────────── */
+/* tags */
 
 .pe-improvements {
   padding: 14px 24px;
@@ -193,7 +193,7 @@
   font-weight: 400;
 }
 
-/* ── Responsive ────────────────────────────────────────────── */
+/* responsive */
 
 @media (max-width: 768px) {
   .pe-comparison {

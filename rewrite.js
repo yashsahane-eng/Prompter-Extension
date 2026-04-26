@@ -1,21 +1,8 @@
-/**
- * Build Engine — Rewrite Module (Step 4)
- *
- * Dynamic prompt improvement engine using keyword-based
- * template selection and structured output generation.
- *
- * Each template produces a prompt with clear sections:
- *   Objective → Functional Requirements → Constraints →
- *   Edge Cases → Expected Output
- *
- * No API calls — pure local rule-based transformation.
- */
+// local rewrite engine
 
 const PromptRewriter = (() => {
 
-  // ── Template definitions ──────────────────────────────────────
-  // Each template targets a prompt category and builds a
-  // structured improvement with domain-specific detail.
+  // template definitions
 
   const TEMPLATES = [
     {
@@ -328,8 +315,7 @@ const PromptRewriter = (() => {
     },
   ];
 
-  // ── Context extraction ────────────────────────────────────────
-  // Pull useful hints from the user's prompt to personalize output.
+  // tech hints for context extraction
 
   const TECH_HINTS = [
     { keywords: ["react", "next", "nextjs"], hint: "React-based" },
@@ -349,14 +335,12 @@ const PromptRewriter = (() => {
     { keywords: ["kotlin"], hint: "Kotlin/Android" },
   ];
 
-  /**
-   * Extract contextual hints from the user's prompt.
-   */
+
   function extractContext(text) {
     const lower = text.toLowerCase();
     const ctx = { original: text, techHint: null, purposeHint: null };
 
-    // Detect tech stack
+
     for (const t of TECH_HINTS) {
       if (t.keywords.some((kw) => lower.includes(kw))) {
         ctx.techHint = t.hint;
@@ -367,9 +351,7 @@ const PromptRewriter = (() => {
     return ctx;
   }
 
-  /**
-   * Build a structured improved prompt from sections.
-   */
+  // build structured prompt from sections
   function structured(ctx, sections) {
     const lines = [];
 
@@ -390,19 +372,14 @@ const PromptRewriter = (() => {
 
     lines.push(`**Expected Output:** ${sections.output}`);
 
-    // Prefix with the user's original intent
+
     const header = `${capitalize(ctx.original.trim())}.\n\n`;
     return header + lines.join("\n");
   }
 
-  // ── Public API ────────────────────────────────────────────────
 
-  /**
-   * Improve a raw prompt using dynamic template matching.
-   *
-   * @param {string} original — The user's raw prompt text.
-   * @returns {{ original: string, improved: string, template: string }}
-   */
+
+
   function improve(original) {
     const trimmed = original.trim();
     const lower = trimmed.toLowerCase();
@@ -410,7 +387,7 @@ const PromptRewriter = (() => {
 
     BuildEngine.log("Using dynamic prompt transformation");
 
-    // Match a template
+    // match template
     for (const template of TEMPLATES) {
       const matched = template.keywords.some((kw) => lower.includes(kw));
       if (matched) {
@@ -422,7 +399,7 @@ const PromptRewriter = (() => {
       }
     }
 
-    // Fallback — generic structured template
+    // fallback
     return {
       original: trimmed,
       improved: buildGenericImprovement(ctx),
@@ -430,9 +407,7 @@ const PromptRewriter = (() => {
     };
   }
 
-  /**
-   * Generic fallback when no specific template matches.
-   */
+  // generic fallback when no template matches
   function buildGenericImprovement(ctx) {
     return structured(ctx, {
       objective: `${capitalize(ctx.original.trim())} with clear requirements, well-defined scope, and production-quality implementation.`,
@@ -460,9 +435,7 @@ const PromptRewriter = (() => {
     });
   }
 
-  /**
-   * Ensure the first character is uppercase.
-   */
+
   function capitalize(text) {
     if (!text) return text;
     return text.charAt(0).toUpperCase() + text.slice(1);
@@ -471,12 +444,7 @@ const PromptRewriter = (() => {
   return { improve };
 })();
 
-/**
- * Build Engine — Prompt Scorer
- *
- * Analyzes raw prompt quality and returns a score with
- * feedback on what's missing. Used by the preview panel.
- */
+// prompt scorer — rates quality 0–10
 const PromptScorer = (() => {
 
   const CRITERIA = [
@@ -492,12 +460,7 @@ const PromptScorer = (() => {
     { name: "Deployment",       keywords: ["deploy", "docker", "ci/cd", "hosting", "env", "production", "staging", "build", "pipeline", "kubernetes"] },
   ];
 
-  /**
-   * Score a prompt from 0–10 and list missing areas.
-   *
-   * @param {string} text — Raw prompt text.
-   * @returns {{ score: number, maxScore: number, missing: string[], present: string[] }}
-   */
+
   function score(text) {
     const lower = text.toLowerCase();
     const wordCount = text.trim().split(/\s+/).length;
@@ -510,14 +473,14 @@ const PromptScorer = (() => {
       else missing.push(criterion.name);
     }
 
-    // Base score: criteria matches (0–10)
+
     let rawScore = present.length;
 
-    // Bonus for length / detail
+
     if (wordCount >= 20) rawScore = Math.min(10, rawScore + 1);
     if (wordCount >= 50) rawScore = Math.min(10, rawScore + 1);
 
-    // Penalty for very short prompts
+
     if (wordCount < 5) rawScore = Math.max(1, rawScore - 2);
     else if (wordCount < 10) rawScore = Math.max(1, rawScore - 1);
 
@@ -526,7 +489,7 @@ const PromptScorer = (() => {
     return {
       score: finalScore,
       maxScore: 10,
-      missing: missing.slice(0, 5), // Show top 5 missing items
+      missing: missing.slice(0, 5),
       present,
     };
   }

@@ -15,7 +15,7 @@
   align-items: center;
 }
 
-/* ── Left content ──────────────────────────────────────────── */
+/* left */
 
 .hero-badge {
   display: inline-flex;
@@ -75,7 +75,7 @@
   border-radius: var(--radius-md);
 }
 
-/* ── Right visual ──────────────────────────────────────────── */
+/* right */
 
 .hero-visual {
   position: relative;
@@ -148,7 +148,7 @@
   color: var(--text-secondary);
 }
 
-/* ── Animations ────────────────────────────────────────────── */
+/* animations */
 
 @keyframes pulse-dot {
   0%, 100% { opacity: 1; transform: scale(1); }
@@ -164,7 +164,7 @@
   50% { transform: translateY(-10px); }
 }
 
-/* ── Responsive ────────────────────────────────────────────── */
+/* responsive */
 
 @media (max-width: 968px) {
   .hero-inner {

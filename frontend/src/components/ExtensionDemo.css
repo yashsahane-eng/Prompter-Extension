@@ -12,7 +12,7 @@
   margin: 0 auto;
 }
 
-/* ── Browser frame ─────────────────────────────────────────── */
+/* browser */
 
 .demo-browser {
   max-width: 800px;
@@ -66,7 +66,7 @@
   font-size: 10px;
 }
 
-/* ── Chat area ─────────────────────────────────────────────── */
+/* chat */
 
 .demo-content {
   padding: 24px 20px;
@@ -105,7 +105,7 @@
   padding-top: 6px;
 }
 
-/* ── Prompt area ───────────────────────────────────────────── */
+/* prompt */
 
 .demo-prompt-area {
   position: relative;
@@ -167,7 +167,7 @@
   animation: cursor-blink 1s ease infinite;
 }
 
-/* ── Preview panel mock ────────────────────────────────────── */
+/* preview */
 
 .demo-preview {
   position: absolute;

@@ -72,7 +72,7 @@ export default function Installation() {
   return (
     <div className="install-page">
 
-      {/* ── Hero header ──────────────────────────────────── */}
+      {/* hero */}
       <section className="install-hero">
         <div className="container">
           <Link to="/" className="install-back">← Back to Home</Link>
@@ -90,7 +90,7 @@ export default function Installation() {
         </div>
       </section>
 
-      {/* ── Browser support ──────────────────────────────── */}
+      {/* browser support */}
       <section className="install-section">
         <div className="container">
           <h2 className="install-section-title">Supported Browsers</h2>
@@ -115,7 +115,7 @@ export default function Installation() {
         </div>
       </section>
 
-      {/* ── Step-by-step guide ───────────────────────────── */}
+      {/* install steps */}
       <section className="install-section">
         <div className="container">
           <h2 className="install-section-title">Installation Steps</h2>
@@ -142,7 +142,7 @@ export default function Installation() {
         </div>
       </section>
 
-      {/* ── Troubleshooting ──────────────────────────────── */}
+      {/* troubleshooting */}
       <section className="install-section">
         <div className="container">
           <h2 className="install-section-title">Troubleshooting</h2>
@@ -172,7 +172,7 @@ export default function Installation() {
         </div>
       </section>
 
-      {/* ── Back to home ─────────────────────────────────── */}
+      {/* back */}
       <section className="install-section install-section-cta">
         <div className="container" style={{ textAlign: 'center' }}>
           <Link to="/" className="btn btn-secondary">

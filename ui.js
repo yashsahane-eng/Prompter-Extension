@@ -1,12 +1,4 @@
-/**
- * Build Engine — UI Module
- *
- * Features:
- *   - Suggestion button with prompt type selector
- *   - Preview panel with prompt score + Improve Again
- *   - Settings menu (gear icon)
- *   - Keyboard shortcut (Alt+I)
- */
+// ui — button, preview panel, settings menu, keyboard shortcut
 
 const BuildEngineUI = (() => {
   const BUTTON_ID = "build-engine-suggestion-btn";
@@ -21,7 +13,7 @@ const BuildEngineUI = (() => {
   let isLoading = false;
   let keyboardListenerAttached = false;
 
-  // ── Prompt type labels ────────────────────────────────────────
+
   const PROMPT_TYPES = {
     build:    "🏗 Build App",
     debug:    "🐛 Debug Code",
@@ -30,7 +22,7 @@ const BuildEngineUI = (() => {
     refactor: "♻ Refactor",
   };
 
-  // ── Suggestion button injection ───────────────────────────────
+
 
   function injectSuggestionButton(promptBox) {
     if (dismissed) return;
@@ -42,10 +34,10 @@ const BuildEngineUI = (() => {
     wrapper.id = WRAPPER_ID;
     wrapper.className = "be-suggestion-wrapper";
 
-    // Prompt type pill selector
+
     const typeSelector = buildTypeSelector();
 
-    // Main button
+
     const button = document.createElement("button");
     button.id = BUTTON_ID;
     button.className = "be-suggestion-btn";
@@ -58,7 +50,7 @@ const BuildEngineUI = (() => {
       handleImproveClick();
     });
 
-    // Settings gear
+
     const gearBtn = document.createElement("button");
     gearBtn.className = "be-gear-btn";
     gearBtn.type = "button";
@@ -70,7 +62,7 @@ const BuildEngineUI = (() => {
       toggleSettingsMenu();
     });
 
-    // Dismiss
+
     const dismissBtn = document.createElement("button");
     dismissBtn.className = "be-dismiss-btn";
     dismissBtn.type = "button";
@@ -99,15 +91,13 @@ const BuildEngineUI = (() => {
       promptBox.parentElement.insertBefore(wrapper, promptBox);
     }
 
-    // Attach keyboard shortcut
+
     attachKeyboardShortcut();
 
     BuildEngine.log("Suggestion ready ✓");
   }
 
-  /**
-   * Build the prompt type pill selector.
-   */
+
   function buildTypeSelector() {
     const settings = BuildEngine.getSettings();
 
@@ -127,7 +117,7 @@ const BuildEngineUI = (() => {
       </div>
     `;
 
-    // Toggle dropdown
+
     const triggerBtn = container.querySelector(".be-type-btn");
     triggerBtn.addEventListener("click", (e) => {
       e.preventDefault();
@@ -135,7 +125,7 @@ const BuildEngineUI = (() => {
       container.classList.toggle("be-type-open");
     });
 
-    // Option selection
+
     container.addEventListener("click", (e) => {
       const opt = e.target.closest(".be-type-option");
       if (!opt) return;
@@ -146,14 +136,14 @@ const BuildEngineUI = (() => {
       BuildEngine.updateSettings({ promptType: type });
       triggerBtn.textContent = PROMPT_TYPES[type];
 
-      // Update active state
+      // update active pill
       container.querySelectorAll(".be-type-option").forEach((o) =>
         o.classList.toggle("be-type-active", o.dataset.type === type)
       );
       container.classList.remove("be-type-open");
     });
 
-    // Close on outside click
+
     document.addEventListener("click", (e) => {
       if (!container.contains(e.target)) {
         container.classList.remove("be-type-open");
@@ -177,7 +167,7 @@ const BuildEngineUI = (() => {
     return null;
   }
 
-  // ── Keyboard shortcut (Alt+I) ─────────────────────────────────
+  // keyboard shortcut (Alt+I)────
 
   function attachKeyboardShortcut() {
     if (keyboardListenerAttached) return;
@@ -185,7 +175,7 @@ const BuildEngineUI = (() => {
 
     document.addEventListener("keydown", (e) => {
       if (e.altKey && (e.key === "i" || e.key === "I")) {
-        // Only fire if focused in the prompt area
+
         const active = document.activeElement;
         if (!active) return;
 
@@ -205,7 +195,7 @@ const BuildEngineUI = (() => {
     BuildEngine.log("Keyboard shortcut registered: Alt+I");
   }
 
-  // ── Async improve flow ────────────────────────────────────────
+  // improve flow──
 
   async function handleImproveClick() {
     if (isLoading) return;
@@ -302,7 +292,7 @@ const BuildEngineUI = (() => {
     }
   }
 
-  // ── Text helpers ──────────────────────────────────────────────
+
 
   function getPromptText(el) {
     if (!el) return "";
@@ -355,7 +345,7 @@ const BuildEngineUI = (() => {
     return div.innerHTML;
   }
 
-  // ── Prompt score rendering ────────────────────────────────────
+  // prompt score──
 
   function buildScoreHtml(originalText) {
     const result = PromptScorer.score(originalText);
@@ -386,7 +376,7 @@ const BuildEngineUI = (() => {
     `;
   }
 
-  // ── Panel rendering ───────────────────────────────────────────
+  // panels────
 
   function showLoadingPanel(original) {
     removePreviewPanel();
@@ -526,7 +516,7 @@ const BuildEngineUI = (() => {
     if (panel) panel.remove();
   }
 
-  // ── Settings menu ─────────────────────────────────────────────
+  // settings menu────
 
   function toggleSettingsMenu() {
     const existing = document.getElementById(SETTINGS_ID);
@@ -631,7 +621,7 @@ const BuildEngineUI = (() => {
     if (wrapper) wrapper.appendChild(menu);
   }
 
-  // ── Dismiss & cleanup ─────────────────────────────────────────
+  // cleanup──
 
   function dismiss() {
     dismissed = true;
@@ -661,7 +651,7 @@ const BuildEngineUI = (() => {
     return !!document.getElementById(WRAPPER_ID);
   }
 
-  // Expose handleImproveClick for keyboard shortcut from content.js
+
   return {
     injectSuggestionButton,
     removeSuggestionButton,

@@ -65,7 +65,7 @@ export default function PromptExamples() {
           {examples.map((ex, i) => (
             <div key={i} className="pe-card glass-card">
               <div className="pe-comparison">
-                {/* Weak side */}
+                {/* weak */}
                 <div className="pe-side pe-weak">
                   <div className="pe-side-header">
                     <span className="pe-side-label pe-label-weak">Weak Prompt</span>
@@ -76,14 +76,14 @@ export default function PromptExamples() {
                   </div>
                 </div>
 
-                {/* Arrow */}
+                {/* arrow */}
                 <div className="pe-arrow">
                   <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
                     <path d="M6 14h16M16 8l6 6-6 6" stroke="rgba(139,92,246,0.5)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                 </div>
 
-                {/* Improved side */}
+                {/* improved */}
                 <div className="pe-side pe-improved">
                   <div className="pe-side-header">
                     <span className="pe-side-label pe-label-improved">Improved Prompt</span>
@@ -95,7 +95,7 @@ export default function PromptExamples() {
                 </div>
               </div>
 
-              {/* What improved */}
+              {/* tags */}
               <div className="pe-improvements">
                 <span className="pe-improvements-label">What improved:</span>
                 <div className="pe-tags">

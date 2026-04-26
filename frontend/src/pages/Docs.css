@@ -1,9 +1,4 @@
-/* ═══════════════════════════════════════════════════════════════
-   Docs Page — Full Documentation
-   Matches the dark futuristic theme from index.css
-   ═══════════════════════════════════════════════════════════════ */
-
-/* ── Layout ────────────────────────────────────────────────── */
+/* Layout */
 
 .docs-page {
   display: flex;
@@ -12,7 +7,7 @@
   z-index: 1;
 }
 
-/* ── Sidebar ───────────────────────────────────────────────── */
+/* Sidebar */
 
 .docs-sidebar {
   position: fixed;
@@ -116,7 +111,7 @@
   color: var(--accent);
 }
 
-/* ── Content area ──────────────────────────────────────────── */
+/* Content */
 
 .docs-content {
   margin-left: 240px;
@@ -130,7 +125,7 @@
   display: none;
 }
 
-/* ── Section spacing ───────────────────────────────────────── */
+/* Sections */
 
 .docs-section {
   padding: 72px 0 0;
@@ -140,7 +135,7 @@
   padding-top: 40px;
 }
 
-/* ── 1. Hero Section ───────────────────────────────────────── */
+/* hero */
 
 .docs-hero-section {
   padding-top: 100px !important;
@@ -197,7 +192,7 @@
   max-width: 560px;
 }
 
-/* ── Section titles ────────────────────────────────────────── */
+/* Section titles */
 
 .docs-section-title {
   font-size: clamp(24px, 3.5vw, 36px);
@@ -215,7 +210,7 @@
   max-width: 560px;
 }
 
-/* ── 2. What Is Prompter ───────────────────────────────────── */
+/* what is prompter */
 
 .docs-prose p {
   font-size: 15px;
@@ -257,7 +252,7 @@
   margin-bottom: 0;
 }
 
-/* ── 3. How It Works ───────────────────────────────────────── */
+/* how it works */
 
 .docs-flow {
   display: flex;
@@ -318,7 +313,7 @@
   opacity: 0.6;
 }
 
-/* ── 4. Core Features ──────────────────────────────────────── */
+/* features */
 
 .docs-features-grid {
   display: grid;
@@ -374,7 +369,7 @@
   color: var(--text-secondary);
 }
 
-/* ── 5. Installation ───────────────────────────────────────── */
+/* installation */
 
 .docs-install-steps {
   display: flex;
@@ -436,7 +431,7 @@
   color: var(--text-secondary);
 }
 
-/* ── 6. Best Practices ─────────────────────────────────────── */
+/* best practices */
 
 .docs-compare {
   display: flex;
@@ -515,7 +510,7 @@
   opacity: 0.5;
 }
 
-/* ── 7. Tech Stack ─────────────────────────────────────────── */
+/* tech stack */
 
 .docs-tech-grid {
   display: flex;
@@ -559,7 +554,7 @@
   color: var(--text-secondary);
 }
 
-/* ── 8. Security ───────────────────────────────────────────── */
+/* security */
 
 .docs-security-grid {
   display: grid;
@@ -590,7 +585,7 @@
   color: var(--text-secondary);
 }
 
-/* ── 9. About ──────────────────────────────────────────────── */
+/* about */
 
 .docs-about {
   display: flex;
@@ -625,7 +620,7 @@
   color: var(--text-secondary);
 }
 
-/* ── 10. Roadmap ───────────────────────────────────────────── */
+/* roadmap */
 
 .docs-roadmap {
   display: flex;
@@ -663,7 +658,7 @@
   border: 1px solid rgba(139, 92, 246, 0.12);
 }
 
-/* ── 11. GitHub ────────────────────────────────────────────── */
+/* github */
 
 .docs-coming-soon {
   font-size: 0.55em;
@@ -690,7 +685,7 @@
   color: var(--text-secondary);
 }
 
-/* ── 12. Contact ───────────────────────────────────────────── */
+/* contact */
 
 .docs-contact-grid {
   display: grid;
@@ -726,7 +721,7 @@
   color: var(--text-secondary);
 }
 
-/* ── Bottom CTA ────────────────────────────────────────────── */
+/* bottom cta */
 
 .docs-bottom-cta {
   display: flex;
@@ -736,7 +731,7 @@
   padding-bottom: 40px;
 }
 
-/* ── Responsive ────────────────────────────────────────────── */
+/* responsive */
 
 @media (max-width: 968px) {
   .docs-sidebar {

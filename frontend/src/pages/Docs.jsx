@@ -2,7 +2,7 @@ import { useEffect, useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import './Docs.css'
 
-/* ── Table of Contents ─────────────────────────────────────── */
+// toc items
 const tocItems = [
   { id: 'docs-hero', label: 'Overview' },
   { id: 'what-is-prompter', label: 'What Is Prompter' },
@@ -18,7 +18,7 @@ const tocItems = [
   { id: 'docs-contact', label: 'Contact' },
 ]
 
-/* ── Data ──────────────────────────────────────────────────── */
+// data
 const flowSteps = [
   { label: 'Write rough prompt', icon: '✏', color: '#8b5cf6' },
   { label: 'Click Improve Prompt', icon: '✨', color: '#3b82f6' },
@@ -60,7 +60,7 @@ const roadmapItems = [
   { label: 'Better prompt intelligence', status: 'upcoming', icon: '🧠' },
 ]
 
-/* ── Component ─────────────────────────────────────────────── */
+
 export default function Docs() {
   const [activeSection, setActiveSection] = useState('docs-hero')
   const contentRef = useRef(null)
@@ -69,7 +69,7 @@ export default function Docs() {
     window.scrollTo(0, 0)
   }, [])
 
-  /* scroll-spy */
+  // scroll-spy
   useEffect(() => {
     const ids = tocItems.map((t) => t.id)
     const handleScroll = () => {
@@ -95,7 +95,7 @@ export default function Docs() {
   return (
     <div className="docs-page">
 
-      {/* ── Sidebar TOC ──────────────────────────────────── */}
+        {/* sidebar */}
       <aside className="docs-sidebar">
         <div className="docs-sidebar-inner">
           <div className="docs-sidebar-brand">
@@ -119,15 +119,15 @@ export default function Docs() {
         </div>
       </aside>
 
-      {/* ── Main Content ─────────────────────────────────── */}
+        {/* content */}
       <div className="docs-content" ref={contentRef}>
 
-        {/* Mobile back link */}
+
         <div className="docs-mobile-back">
           <Link to="/" className="docs-back-link">← Back to Home</Link>
         </div>
 
-        {/* 1. Hero ──────────────────────────────────────── */}
+        {/* hero */}
         <section className="docs-section docs-hero-section" id="docs-hero">
           <span className="docs-badge">
             <span className="docs-badge-dot" />
@@ -141,7 +141,7 @@ export default function Docs() {
           </p>
         </section>
 
-        {/* 2. What Is Prompter ──────────────────────────── */}
+        {/* what is prompter */}
         <section className="docs-section" id="what-is-prompter">
           <span className="section-label">Introduction</span>
           <h2 className="docs-section-title">What Is Prompter?</h2>
@@ -176,7 +176,7 @@ export default function Docs() {
           </div>
         </section>
 
-        {/* 3. How It Works ─────────────────────────────── */}
+        {/* how it works */}
         <section className="docs-section" id="how-it-works">
           <span className="section-label">Workflow</span>
           <h2 className="docs-section-title">How It Works</h2>
@@ -199,7 +199,7 @@ export default function Docs() {
           </div>
         </section>
 
-        {/* 4. Core Features ────────────────────────────── */}
+        {/* features */}
         <section className="docs-section" id="core-features">
           <span className="section-label">Features</span>
           <h2 className="docs-section-title">Core Features</h2>
@@ -216,7 +216,7 @@ export default function Docs() {
           </div>
         </section>
 
-        {/* 5. Installation Guide ───────────────────────── */}
+        {/* install guide */}
         <section className="docs-section" id="installation-guide">
           <span className="section-label">Setup</span>
           <h2 className="docs-section-title">Installation Guide</h2>
@@ -237,7 +237,7 @@ export default function Docs() {
           </div>
         </section>
 
-        {/* 6. Prompt Best Practices ────────────────────── */}
+        {/* best practices */}
         <section className="docs-section" id="best-practices">
           <span className="section-label">Best Practices</span>
           <h2 className="docs-section-title">Prompt Best Practices</h2>
@@ -271,7 +271,7 @@ export default function Docs() {
           </div>
         </section>
 
-        {/* 7. Technical Stack ──────────────────────────── */}
+        {/* tech stack */}
         <section className="docs-section" id="tech-stack">
           <span className="section-label">Architecture</span>
           <h2 className="docs-section-title">Technical Stack</h2>
@@ -288,7 +288,7 @@ export default function Docs() {
           </div>
         </section>
 
-        {/* 8. Security & Privacy ───────────────────────── */}
+        {/* security */}
         <section className="docs-section" id="security-privacy">
           <span className="section-label">Trust</span>
           <h2 className="docs-section-title">Security &amp; Privacy</h2>
@@ -311,7 +311,7 @@ export default function Docs() {
           </div>
         </section>
 
-        {/* 9. About the Builder ────────────────────────── */}
+        {/* about */}
         <section className="docs-section" id="about-builder">
           <span className="section-label">Creator</span>
           <h2 className="docs-section-title">About the Builder</h2>
@@ -327,7 +327,7 @@ export default function Docs() {
           </div>
         </section>
 
-        {/* 10. Roadmap ─────────────────────────────────── */}
+        {/* roadmap */}
         <section className="docs-section" id="roadmap">
           <span className="section-label">What's Next</span>
           <h2 className="docs-section-title">Roadmap</h2>
@@ -342,7 +342,7 @@ export default function Docs() {
           </div>
         </section>
 
-        {/* 11. GitHub Placeholder ──────────────────────── */}
+        {/* github */}
         <section className="docs-section" id="github-section">
           <span className="section-label">Open Source</span>
           <h2 className="docs-section-title">GitHub <span className="docs-coming-soon">(Coming Soon)</span></h2>
@@ -352,7 +352,7 @@ export default function Docs() {
           </div>
         </section>
 
-        {/* 12. Contact ─────────────────────────────────── */}
+        {/* contact */}
         <section className="docs-section" id="docs-contact">
           <span className="section-label">Reach Out</span>
           <h2 className="docs-section-title">Contact Me</h2>
@@ -374,7 +374,7 @@ export default function Docs() {
           </div>
         </section>
 
-        {/* ── Bottom CTA ──────────────────────────────── */}
+        {/* bottom cta */}
         <section className="docs-section docs-bottom-cta">
           <Link to="/" className="btn btn-secondary">← Back to Home</Link>
           <Link to="/docs/installation" className="btn btn-primary">Install Extension</Link>

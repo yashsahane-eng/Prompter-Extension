@@ -1,16 +1,4 @@
-/**
- * Build Engine — Backend Server (Step 5)
- *
- * Simple Express proxy that receives raw prompts from
- * the extension and returns AI-improved versions.
- *
- * API keys stay server-side — never exposed to the extension.
- *
- * Usage:
- *   1. Copy .env.example to .env and add your OpenAI API key
- *   2. npm install
- *   3. npm run dev
- */
+// backend server — proxy prompts to OpenAI
 
 require("dotenv").config();
 const express = require("express");
@@ -20,7 +8,7 @@ const { OpenAI } = require("openai");
 const app = express();
 const PORT = process.env.PORT || 3111;
 
-// ── Middleware ──────────────────────────────────────────────────
+
 app.use(cors({
   origin: [
     "https://chatgpt.com",
@@ -31,12 +19,12 @@ app.use(cors({
 }));
 app.use(express.json({ limit: "10kb" }));
 
-// ── OpenAI client ──────────────────────────────────────────────
+
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 });
 
-// ── System prompt for the LLM ──────────────────────────────────
+
 const SYSTEM_PROMPT = `You are a prompt engineering expert. Your job is to transform rough, vague user prompts into structured, development-ready prompts.
 
 When given a raw prompt, return an improved version that includes these sections:
@@ -61,13 +49,7 @@ Rules:
 - Be concise — each section should be brief and scannable.
 - Return ONLY the improved prompt text. No preamble, no explanation.`;
 
-// ── Routes ─────────────────────────────────────────────────────
 
-/**
- * POST /improve
- * Body: { "prompt": "Build me a SaaS dashboard" }
- * Returns: { "improvedPrompt": "..." }
- */
 app.post("/improve", async (req, res) => {
   try {
     const { prompt } = req.body;
@@ -103,7 +85,7 @@ app.post("/improve", async (req, res) => {
   } catch (error) {
     console.error("[Build Engine] Error:", error.message);
 
-    // Distinguish between API errors and server errors
+    // handle specific API errors
     if (error.status === 401) {
       return res.status(500).json({ error: "Invalid API key. Check your .env file." });
     }
@@ -117,12 +99,12 @@ app.post("/improve", async (req, res) => {
   }
 });
 
-// Health check
+
 app.get("/health", (req, res) => {
   res.json({ status: "ok", service: "build-engine-server" });
 });
 
-// ── Start ──────────────────────────────────────────────────────
+
 app.listen(PORT, () => {
   console.log(`[Build Engine] Server running on http://localhost:${PORT}`);
   console.log(`[Build Engine] POST /improve ready`);

@@ -1,13 +1,7 @@
-/**
- * Build Engine — Content Script (Steps 1–6)
- * 
- * Detects the ChatGPT prompt input field using a MutationObserver.
- * Handles dynamic DOM changes, route navigations, and re-renders.
- * Step 6: Improved stability, settings integration, and rerender resilience.
- */
+// content script — detect prompt box and inject UI
 
 (() => {
-  // ── State ────────────────────────────────────────────────────
+
   let currentPromptBox = null;
   let observer = null;
   let scanScheduled = false;
@@ -25,10 +19,10 @@
     'div[contenteditable="true"]',
   ];
 
-  // ── Core detection ───────────────────────────────────────────
+
 
   function scanForPromptBox() {
-    // Step 6: Check if extension is enabled
+
     const settings = BuildEngine.getSettings();
     if (!settings.enabled) return;
 
@@ -39,9 +33,9 @@
       return;
     }
 
-    // Already tracking this exact element — verify it's still valid.
+
     if (candidate === currentPromptBox) {
-      // Step 6: Verify our UI is still attached (rerender resilience).
+      // re-inject if lost during rerender
       if (settings.showButton && !BuildEngineUI.isVisible()) {
         BuildEngine.log("UI lost during rerender — re-injecting");
         BuildEngineUI.injectSuggestionButton(candidate);
@@ -49,7 +43,7 @@
       return;
     }
 
-    // Already tagged by a previous scan
+
     if (candidate.hasAttribute(DETECTED_ATTR)) {
       currentPromptBox = candidate;
       return;
@@ -67,14 +61,14 @@
 
     BuildEngine.log("Detected prompt input ✓");
 
-    // Clear any previous highlight timer
+
     if (highlightTimer) clearTimeout(highlightTimer);
     highlightTimer = setTimeout(() => {
       element.classList.remove("build-engine-highlight");
       highlightTimer = null;
     }, 3000);
 
-    // Inject UI if settings allow
+
     const settings = BuildEngine.getSettings();
     if (settings.showButton) {
       BuildEngineUI.injectSuggestionButton(element);
@@ -99,7 +93,7 @@
     currentPromptBox = null;
   }
 
-  // ── Throttled scanning ───────────────────────────────────────
+
 
   function scheduleScan() {
     if (scanScheduled) return;
@@ -111,13 +105,13 @@
     });
   }
 
-  // ── Observer setup ───────────────────────────────────────────
+
 
   function startObserving() {
     if (observer) observer.disconnect();
 
     observer = new MutationObserver((mutations) => {
-      // Step 6: Skip mutations caused by our own elements
+      // skip our own DOM changes
       const isOwnMutation = mutations.every((m) => {
         const target = m.target;
         if (target.id && target.id.startsWith("build-engine-")) return true;
@@ -136,7 +130,7 @@
     BuildEngine.log("Observer started");
   }
 
-  // ── SPA navigation handling ──────────────────────────────────
+  // handle SPA navigation
 
   function watchForNavigation() {
     let lastUrl = location.href;
@@ -145,7 +139,7 @@
       if (location.href !== lastUrl) {
         lastUrl = location.href;
         BuildEngine.log(`Navigation detected (${source})`);
-        // On navigation, force a clean re-scan
+
         if (currentPromptBox) handlePromptBoxLost();
         scheduleScan();
       }
@@ -166,29 +160,25 @@
     };
   }
 
-  // ── Settings change handler ──────────────────────────────────
-
-  /**
-   * Called by the settings menu when user toggles settings.
-   */
+  // settings changed
   function handleSettingsChange(newSettings) {
     if (!newSettings.enabled) {
-      // Extension disabled — clean up everything
+
       if (currentPromptBox) handlePromptBoxLost();
     } else if (!newSettings.showButton) {
-      // Button hidden but extension still active
+
       BuildEngineUI.removeSuggestionButton();
       BuildEngineUI.removePreviewPanel();
     } else if (newSettings.showButton && currentPromptBox) {
-      // Button re-enabled — re-inject if we have a prompt box
+
       BuildEngineUI.injectSuggestionButton(currentPromptBox);
     }
   }
 
-  // Expose for settings menu
+
   window.__buildEngineOnSettingsChange = handleSettingsChange;
 
-  // ── Bootstrap ────────────────────────────────────────────────
+
 
   function init() {
     const settings = BuildEngine.getSettings();

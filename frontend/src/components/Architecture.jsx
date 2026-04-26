@@ -61,7 +61,7 @@ export default function Architecture() {
     <section className="architecture section" id="architecture">
       <div className="container">
 
-        {/* ── Section header ─────────────────────────────── */}
+        {/* header */}
         <div className="arch-header">
           <span className="section-label">Under The Hood</span>
           <h2 className="section-title">How Prompter Works Internally</h2>
@@ -70,7 +70,7 @@ export default function Architecture() {
           </p>
         </div>
 
-        {/* ── Visual flow diagram ────────────────────────── */}
+        {/* flow diagram */}
         <div className="arch-flow">
           {flowSteps.map((step, i) => (
             <div key={i} className="arch-flow-item">
@@ -89,7 +89,7 @@ export default function Architecture() {
           ))}
         </div>
 
-        {/* ── Architecture cards ─────────────────────────── */}
+        {/* architecture cards */}
         <div className="arch-cards-header">
           <h3 className="arch-cards-title">Architecture Overview</h3>
         </div>

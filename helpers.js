@@ -1,17 +1,9 @@
-/**
- * Build Engine — Helper utilities
- * 
- * Shared functions used across the extension for
- * prompt-box detection, logging, and settings.
- *
- * Settings persist via chrome.storage.local with
- * localStorage as a synchronous fallback for initial load.
- */
+// shared helpers — detection, logging, settings
 
 const BuildEngine = (() => {
   const PREFIX = "[Build Engine]";
 
-  // ── Settings ──────────────────────────────────────────────────
+
   const STORAGE_KEY = "build-engine-settings";
 
   const DEFAULT_SETTINGS = {
@@ -25,8 +17,7 @@ const BuildEngine = (() => {
     enabledOnSite: true,
   };
 
-  // Load synchronously from localStorage for instant availability,
-  // then hydrate from chrome.storage.local (async) if available.
+  // load from localStorage first, then sync from chrome.storage
   let settings = loadFromLocalStorage();
   hydrateFromChromeStorage();
 
@@ -75,7 +66,7 @@ const BuildEngine = (() => {
     log("Settings updated:", JSON.stringify(changes));
   }
 
-  // ── Logging ───────────────────────────────────────────────────
+
 
   function log(message, ...args) {
     console.log(`${PREFIX} ${message}`, ...args);
@@ -85,7 +76,7 @@ const BuildEngine = (() => {
     console.warn(`${PREFIX} ${message}`, ...args);
   }
 
-  // ── DOM utilities ─────────────────────────────────────────────
+
 
   function findFirstMatch(selectors) {
     for (const selector of selectors) {

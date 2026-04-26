@@ -29,7 +29,7 @@ export default function ExtensionDemo() {
           </div>
 
           <div className="demo-content">
-            {/* Mock ChatGPT interface */}
+            {/* chat */}
             <div className="demo-chat">
               <div className="demo-message demo-message-ai">
                 <div className="demo-avatar">🤖</div>
@@ -40,7 +40,7 @@ export default function ExtensionDemo() {
             </div>
 
             <div className="demo-prompt-area">
-              {/* Prompter toolbar */}
+              {/* prompter toolbar */}
               <div className="demo-prompter-bar">
                 <span className="demo-type-pill">🏗 Build App</span>
                 <span className="demo-improve-btn">✨ Improve Prompt</span>
@@ -53,7 +53,7 @@ export default function ExtensionDemo() {
               </div>
             </div>
 
-            {/* Preview panel mock */}
+            {/* preview */}
             <div className="demo-preview">
               <div className="demo-preview-header">
                 <span>✨ Improved Prompt</span>

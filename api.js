@@ -1,20 +1,12 @@
-/**
- * Build Engine — API Module (Step 6)
- *
- * Handles communication between the extension and the
- * backend server. Features request deduplication, timeout,
- * and descriptive error messages.
- */
+// api — send prompts to backend for improvement
 
 const BuildEngineAPI = (() => {
   const BASE_URL = "http://localhost:3111";
-  const TIMEOUT_MS = 30000; // 30 second timeout
+  const TIMEOUT_MS = 30000;
 
   let requestInProgress = false;
 
-  /**
-   * Send a prompt to the backend for AI improvement.
-   */
+
   async function improve(prompt) {
     if (requestInProgress) {
       throw new Error("A request is already in progress. Please wait.");
@@ -54,7 +46,7 @@ const BuildEngineAPI = (() => {
     } catch (error) {
       clearTimeout(timeoutId);
 
-      // Provide user-friendly error messages
+
       if (error.name === "AbortError") {
         throw new Error("Request timed out. The server may be slow or unavailable.");
       }
