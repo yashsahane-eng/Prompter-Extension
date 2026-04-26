@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import './DocsPreview.css'
 
 const docs = [
@@ -42,9 +43,9 @@ export default function DocsPreview() {
         </div>
 
         <div className="docs-cta">
-          <a href="#" className="btn btn-secondary">
+          <Link to="/docs" className="btn btn-secondary">
             View Full Docs
-          </a>
+          </Link>
         </div>
       </div>
     </section>

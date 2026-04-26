@@ -25,18 +25,18 @@ export default function Contact() {
             </p>
 
             <div className="contact-links">
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="contact-link-card glass-card">
+              <a href="https://github.com/yashsahane-eng/Prompter-Extension" target="_blank" rel="noopener noreferrer" className="contact-link-card glass-card">
                 <span className="contact-link-icon">📂</span>
                 <div>
                   <div className="contact-link-title">GitHub</div>
                   <div className="contact-link-sub">View source & contribute</div>
                 </div>
               </a>
-              <a href="mailto:hello@prompter.dev" className="contact-link-card glass-card">
+              <a href="mailto:sahaneyash.mern@gmail.com" className="contact-link-card glass-card">
                 <span className="contact-link-icon">✉</span>
                 <div>
                   <div className="contact-link-title">Email</div>
-                  <div className="contact-link-sub">hello@prompter.dev</div>
+                  <div className="contact-link-sub">sahaneyash.mern@gmail.com</div>
                 </div>
               </a>
             </div>

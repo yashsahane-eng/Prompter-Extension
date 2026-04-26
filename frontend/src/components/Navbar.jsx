@@ -18,7 +18,7 @@ export default function Navbar() {
       <div className="container navbar-inner">
         <Link to="/" className="navbar-brand">
           <span className="navbar-logo">Prompter</span>
-          <span className="navbar-sub">by Build Engine</span>
+          <span className="navbar-sub">by yash1736</span>
         </Link>
 
         <div className="navbar-links">

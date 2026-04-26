@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="footer-brand">
           <Link to="/" className="footer-brand-link">
             <span className="footer-logo">Prompter</span>
-            <span className="footer-sub">by Build Engine</span>
+            <span className="footer-sub">by yash1736</span>
           </Link>
         </div>
 
